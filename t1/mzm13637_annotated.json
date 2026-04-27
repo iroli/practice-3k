@@ -1,0 +1,1427 @@
+{
+  "id": "mzm13637",
+  "schema_version": "1.0",
+  "language": "ru",
+
+  "source": {
+    "pdf_path": "pdfs/mzm13637.pdf",
+    "tex_path": null,
+    "doi": "10.4213/mzm13637",
+    "journal": "Математические заметки",
+    "volume": 113,
+    "issue": 3,
+    "year": 2023,
+    "pages": [417, 422],
+    "udk": "512.552.4",
+    "license": "unknown",
+    "received": "2022-06-30",
+    "accepted": "2022-08-20"
+  },
+
+  "metadata": {
+    "title": {
+      "ru": "Соотношения Фробениуса для ассоциативных Ли нильпотентных алгебр",
+      "en": null
+    },
+    "authors": [
+      {
+        "name_ru": "С. В. Пчелинцев",
+        "name_en": "S. V. Pchelintsev",
+        "affiliation_ru": "Финансовый университет при Правительстве Российской Федерации, г. Москва",
+        "email": "pchelinzev@mail.ru"
+      }
+    ],
+    "abstract": {
+      "spans": [
+        {"kind": "text", "content": "Доказано, что относительно свободная ассоциативная Ли нильпотентная алгебра класса "},
+        {"kind": "math", "latex": "l", "display_mode": "inline"},
+        {"kind": "text", "content": " над полем конечной характеристики "},
+        {"kind": "math", "latex": "p", "display_mode": "inline"},
+        {"kind": "text", "content": " удовлетворяет аддитивному соотношению Фробениуса "},
+        {"kind": "math", "latex": "(a+b)^{p^s} = a^{p^s} + b^{p^s}", "display_mode": "inline"},
+        {"kind": "text", "content": " тогда и только тогда, когда "},
+        {"kind": "math", "latex": "l \\leq p^s - p^{s-1} + 1", "display_mode": "inline"},
+        {"kind": "text", "content": ". Доказано также, что при указанных ограничениях на класс Ли нильпотентности выполнено мультипликативное соотношение Фробениуса "},
+        {"kind": "math", "latex": "(a \\cdot b)^{p^s} = a^{p^s} \\cdot b^{p^s}", "display_mode": "inline"},
+        {"kind": "text", "content": "."}
+      ]
+    },
+    "keywords_ru": ["соотношения Фробениуса", "Ли нильпотентная алгебра"],
+    "msc_codes": ["16R10", "17A30"],
+    "domain_tags": ["ring_theory", "associative_algebras", "lie_nilpotent", "polynomial_identities"],
+    "bibliography_count": 6
+  },
+
+  "notation_glossary": [
+    {
+      "id": "not:F",
+      "symbol_latex": "F",
+      "description_ru": "свободная ассоциативная алгебра над счётным множеством свободных порождающих X = {x_1, x_2, ...}",
+      "introduced_in": "block:notation-1"
+    },
+    {
+      "id": "not:Fr",
+      "symbol_latex": "F_r",
+      "description_ru": "подалгебра в F, порождённая множеством X_r = {x_1, ..., x_r}, r ≥ 2",
+      "introduced_in": "block:notation-1"
+    },
+    {
+      "id": "not:right-normed-comm",
+      "symbol_latex": "[x_1, \\ldots, x_n]",
+      "description_ru": "правонормированный коммутатор степени n",
+      "introduced_in": "block:notation-1"
+    },
+    {
+      "id": "not:LN",
+      "symbol_latex": "\\mathrm{LN}(n)",
+      "description_ru": "тождество Ли нильпотентности класса n: [x_1, ..., x_n] = 0",
+      "introduced_in": "block:notation-1"
+    },
+    {
+      "id": "not:T-ideal",
+      "symbol_latex": "T^{(n)}",
+      "description_ru": "T-идеал в F, порождённый коммутатором степени n",
+      "introduced_in": "block:notation-1"
+    },
+    {
+      "id": "not:F-quotient",
+      "symbol_latex": "F^{(n)} = F / T^{(n)}",
+      "description_ru": "относительно свободная Ли нильпотентная алгебра класса n",
+      "introduced_in": "block:notation-1"
+    },
+    {
+      "id": "not:T-of-A",
+      "symbol_latex": "T(A)",
+      "description_ru": "множество значений f(A) для всех f из T-идеала T",
+      "introduced_in": "block:notation-1"
+    },
+    {
+      "id": "not:weight",
+      "symbol_latex": "\\mathrm{wt}(a)",
+      "description_ru": "вес многочлена a — наименьший из весов правильных слов в его разложении",
+      "introduced_in": "block:def-weight"
+    }
+  ],
+
+  "blocks": [
+    {
+      "block_id": "block:section-1",
+      "kind": "section_header",
+      "classification": {
+        "type": "section_header",
+        "rhetorical_role": "structural"
+      },
+      "content": {
+        "label": "1. Введение",
+        "level": 1
+      },
+      "visual": {"page": 1, "bbox": null}
+    },
+
+    {
+      "block_id": "block:notation-1",
+      "kind": "notation",
+      "classification": {
+        "type": "notation",
+        "rhetorical_role": "preliminaries"
+      },
+      "content": {
+        "intro": {
+          "spans": [
+            {"kind": "text", "content": "Если не оговорено противное, термин \"алгебра\" означает ассоциативную алгебру над полем "},
+            {"kind": "math", "latex": "K", "display_mode": "inline"},
+            {"kind": "text", "content": " произвольной конечной характеристики "},
+            {"kind": "math", "latex": "p", "display_mode": "inline"},
+            {"kind": "text", "content": "."}
+          ]
+        },
+        "items": [
+          {"symbol_latex": "F", "definition_ru": "свободная ассоциативная алгебра над счётным множеством свободных порождающих X = {x_1, x_2, ...}"},
+          {"symbol_latex": "F_r", "definition_ru": "подалгебра в F, порождённая множеством X_r = {x_1, ..., x_r}, r ≥ 2"},
+          {"symbol_latex": "[x_1, \\ldots, x_n]", "definition_ru": "правонормированный коммутатор степени n ≥ 2: [x_1, x_2] = x_1 x_2 - x_2 x_1, [x_1, ..., x_n] = [[x_1, ..., x_{n-1}], x_n]"},
+          {"symbol_latex": "\\mathrm{LN}(n)", "definition_ru": "тождество Ли нильпотентности класса n: [x_1, ..., x_n] = 0"},
+          {"symbol_latex": "T^{(n)} = ([x_1, \\ldots, x_n])^T", "definition_ru": "T-идеал в F, порождённый коммутатором степени n"},
+          {"symbol_latex": "F^{(n)} = F / T^{(n)}", "definition_ru": "относительно свободная Ли нильпотентная алгебра класса n"},
+          {"symbol_latex": "T(A)", "definition_ru": "для T-идеала T и алгебры A — множество значений f(A) для всех f ∈ T"}
+        ]
+      },
+      "visual": {"page": 1, "bbox": null},
+      "graph": {
+        "depends_on": [],
+        "referenced_by": ["block:thm-1", "block:thm-2", "block:lem-1", "block:lem-2"]
+      }
+    },
+
+    {
+      "block_id": "block:historical-remark-1",
+      "kind": "remark",
+      "classification": {
+        "type": "remark",
+        "subtype": "historical",
+        "rhetorical_role": "context"
+      },
+      "content": {
+        "spans": [
+          {"kind": "text", "content": "Изучение Ли нильпотентных алгебр было начато в работах "},
+          {"kind": "citation", "ref": "ref:1"},
+          {"kind": "text", "content": " и "},
+          {"kind": "citation", "ref": "ref:2"},
+          {"kind": "text", "content": "."}
+        ]
+      },
+      "visual": {"page": 1, "bbox": null}
+    },
+
+    {
+      "block_id": "block:eq-1",
+      "kind": "equation",
+      "classification": {
+        "type": "equation",
+        "subtype": "definitional",
+        "rhetorical_role": "background"
+      },
+      "content": {
+        "label": "(1)",
+        "label_number": 1,
+        "context_before_ru": "В коммутативной алгебре хорошо известны соотношения Фробениуса:",
+        "latex": "(a+b)^p = a^p + b^p, \\qquad (ab)^p = a^p b^p",
+        "display_mode": "display",
+        "numbered": true,
+        "named": "соотношения Фробениуса (классические)",
+        "components": [
+          {"id": "eq:1a", "latex": "(a+b)^p = a^p + b^p", "name": "аддитивное соотношение Фробениуса"},
+          {"id": "eq:1b", "latex": "(ab)^p = a^p b^p", "name": "мультипликативное соотношение Фробениуса"}
+        ],
+        "context_after": {
+          "spans": [
+            {"kind": "text", "content": "В частности, отображение "},
+            {"kind": "math", "latex": "a \\mapsto a^p", "display_mode": "inline"},
+            {"kind": "text", "content": " является автоморфизмом поля конечной характеристики "},
+            {"kind": "math", "latex": "p", "display_mode": "inline"},
+            {"kind": "text", "content": ", он называется "},
+            {"kind": "term_introduction", "term": "автоморфизм Фробениуса"},
+            {"kind": "text", "content": "."}
+          ]
+        }
+      },
+      "visual": {"page": 1, "bbox": null},
+      "graph": {
+        "referenced_by": ["block:eq-3", "block:eq-6", "block:thm-1", "block:thm-2"]
+      }
+    },
+
+    {
+      "block_id": "block:terminology-1",
+      "kind": "terminology",
+      "classification": {
+        "type": "terminology",
+        "rhetorical_role": "preliminaries"
+      },
+      "content": {
+        "spans": [
+          {"kind": "text", "content": "Следуя "},
+          {"kind": "citation", "ref": "ref:4"},
+          {"kind": "text", "content": ", первое из соотношений "},
+          {"kind": "eq_ref", "ref": "block:eq-1"},
+          {"kind": "text", "content": " называется "},
+          {"kind": "term_introduction", "term": "аддитивным соотношением Фробениуса"},
+          {"kind": "text", "content": ", а второе — "},
+          {"kind": "term_introduction", "term": "мультипликативным соотношением Фробениуса"},
+          {"kind": "text", "content": "."}
+        ]
+      },
+      "visual": {"page": 2, "bbox": null}
+    },
+
+    {
+      "block_id": "block:eq-2",
+      "kind": "equation",
+      "classification": {
+        "type": "equation",
+        "subtype": "identity",
+        "rhetorical_role": "external_result"
+      },
+      "content": {
+        "label": "(2)",
+        "label_number": 2,
+        "context_before": {
+          "spans": [
+            {"kind": "text", "content": "В "},
+            {"kind": "citation", "ref": "ref:3", "location": "с. 207"},
+            {"kind": "text", "content": " для любых "},
+            {"kind": "math", "latex": "a, b \\in F", "display_mode": "inline"},
+            {"kind": "text", "content": " доказаны соотношения"}
+          ]
+        },
+        "latex": "[a, b^p] = [a, \\underbrace{b, \\ldots, b}_{p}]",
+        "display_mode": "display",
+        "numbered": true,
+        "attribution": "ref:3"
+      },
+      "visual": {"page": 2, "bbox": null},
+      "graph": {
+        "depends_on": [{"ref": "ref:3", "relation": "external_citation"}],
+        "referenced_by": ["block:lem-2", "block:proof-thm-1", "block:proof-thm-2"]
+      }
+    },
+
+    {
+      "block_id": "block:eq-3",
+      "kind": "equation",
+      "classification": {
+        "type": "equation",
+        "subtype": "identity",
+        "rhetorical_role": "external_result"
+      },
+      "content": {
+        "label": "(3)",
+        "label_number": 3,
+        "latex": "(a+b)^p = a^p + b^p + v",
+        "display_mode": "display",
+        "numbered": true,
+        "context_after": {
+          "spans": [
+            {"kind": "text", "content": "где "},
+            {"kind": "math", "latex": "v", "display_mode": "inline"},
+            {"kind": "text", "content": " — подходящая линейная комбинация коммутаторов степени "},
+            {"kind": "math", "latex": "p", "display_mode": "inline"},
+            {"kind": "text", "content": " от элементов "},
+            {"kind": "math", "latex": "a, b", "display_mode": "inline"},
+            {"kind": "text", "content": ", причём в эту комбинацию входит элемент "},
+            {"kind": "math", "latex": "[a, b, \\ldots, b]", "display_mode": "inline"},
+            {"kind": "text", "content": " с коэффициентом 1."}
+          ]
+        }
+      },
+      "visual": {"page": 2, "bbox": null},
+      "graph": {
+        "depends_on": [{"ref": "ref:3", "relation": "external_citation"}],
+        "referenced_by": ["block:lem-2", "block:proof-lem-2"]
+      }
+    },
+
+    {
+      "block_id": "block:remark-consequences-of-2-3",
+      "kind": "remark",
+      "classification": {
+        "type": "remark",
+        "rhetorical_role": "context"
+      },
+      "content": {
+        "spans": [
+          {"kind": "text", "content": "Из "},
+          {"kind": "eq_ref", "ref": "block:eq-2"},
+          {"kind": "text", "content": " следует, что аддитивное соотношение Фробениуса "},
+          {"kind": "eq_ref", "ref": "block:eq-1"},
+          {"kind": "text", "content": " выполняется в Ли нильпотентной алгебре "},
+          {"kind": "math", "latex": "F^{(p)}", "display_mode": "inline"},
+          {"kind": "text", "content": ". В "},
+          {"kind": "citation", "ref": "ref:4"},
+          {"kind": "text", "content": " для алгебры "},
+          {"kind": "math", "latex": "F^{(p)}", "display_mode": "inline"},
+          {"kind": "text", "content": " было доказано мультипликативное соотношение Фробениуса и доказано, что"}
+        ]
+      },
+      "visual": {"page": 2, "bbox": null}
+    },
+
+    {
+      "block_id": "block:eq-4",
+      "kind": "equation",
+      "classification": {
+        "type": "equation",
+        "subtype": "membership_assertion",
+        "rhetorical_role": "external_result"
+      },
+      "content": {
+        "label": "(4)",
+        "label_number": 4,
+        "latex": "[a, b]^{n-1} \\in T^{(n)}",
+        "display_mode": "display",
+        "numbered": true,
+        "attribution": "ref:4"
+      },
+      "visual": {"page": 2, "bbox": null},
+      "graph": {
+        "depends_on": [{"ref": "ref:4", "relation": "external_citation"}],
+        "referenced_by": ["block:proof-thm-2"]
+      }
+    },
+
+    {
+      "block_id": "block:remark-on-eq-4",
+      "kind": "remark",
+      "classification": {
+        "type": "remark",
+        "rhetorical_role": "context"
+      },
+      "content": {
+        "spans": [
+          {"kind": "text", "content": "В связи с равенством "},
+          {"kind": "eq_ref", "ref": "block:eq-4"},
+          {"kind": "text", "content": " отметим, что идеал, порождённый коммутаторами в конечно порождённой Ли нильпотентной алгебре, нильпотентен "},
+          {"kind": "citation", "ref": "ref:1"},
+          {"kind": "text", "content": ". В "},
+          {"kind": "citation", "ref": "ref:5"},
+          {"kind": "text", "content": " доказан наиболее общий результат в этом направлении: во всякой 3-порождённой алгебре "},
+          {"kind": "math", "latex": "A", "display_mode": "inline"},
+          {"kind": "text", "content": " справедливо включение"}
+        ]
+      },
+      "visual": {"page": 2, "bbox": null}
+    },
+
+    {
+      "block_id": "block:eq-5",
+      "kind": "equation",
+      "classification": {
+        "type": "equation",
+        "subtype": "inclusion",
+        "rhetorical_role": "external_result"
+      },
+      "content": {
+        "label": "(5)",
+        "label_number": 5,
+        "latex": "\\prod_{i=1}^{k} T^{(n_i)}(A) \\subseteq T^{(N)}(A)",
+        "display_mode": "display",
+        "numbered": true,
+        "context_after": {
+          "spans": [
+            {"kind": "text", "content": "где "},
+            {"kind": "math", "latex": "N = \\left( \\sum_{i=1}^{k} n_i \\right) - (k-1)", "display_mode": "inline"},
+            {"kind": "text", "content": "; указанная оценка для "},
+            {"kind": "math", "latex": "N", "display_mode": "inline"},
+            {"kind": "text", "content": " является точной."}
+          ]
+        },
+        "attribution": "ref:5"
+      },
+      "visual": {"page": 2, "bbox": null},
+      "graph": {
+        "depends_on": [{"ref": "ref:5", "relation": "external_citation"}],
+        "referenced_by": ["block:proof-thm-2"]
+      }
+    },
+
+    {
+      "block_id": "block:eq-6",
+      "kind": "equation",
+      "classification": {
+        "type": "equation",
+        "subtype": "identity",
+        "rhetorical_role": "central_object"
+      },
+      "content": {
+        "label": "(6)",
+        "label_number": 6,
+        "context_before_ru": "По индукции из (1) вытекают тождества",
+        "latex": "(a+b)^{p^s} = a^{p^s} + b^{p^s}, \\qquad (ab)^{p^s} = a^{p^s} b^{p^s}",
+        "display_mode": "display",
+        "numbered": true,
+        "components": [
+          {"id": "eq:6a", "latex": "(a+b)^{p^s} = a^{p^s} + b^{p^s}", "name": "аддитивное соотношение Фробениуса для p^s"},
+          {"id": "eq:6b", "latex": "(ab)^{p^s} = a^{p^s} b^{p^s}", "name": "мультипликативное соотношение Фробениуса для p^s"}
+        ],
+        "context_after": {
+          "spans": [
+            {"kind": "text", "content": "выполняющиеся в алгебре "},
+            {"kind": "math", "latex": "F^{(p)}", "display_mode": "inline"},
+            {"kind": "text", "content": ". В "},
+            {"kind": "citation", "ref": "ref:4"},
+            {"kind": "text", "content": " доказано, что для любого "},
+            {"kind": "math", "latex": "l", "display_mode": "inline"},
+            {"kind": "text", "content": " существует число "},
+            {"kind": "math", "latex": "q_0", "display_mode": "inline"},
+            {"kind": "text", "content": " такое, что для любого "},
+            {"kind": "math", "latex": "p^s \\geq q_0", "display_mode": "inline"},
+            {"kind": "text", "content": " в алгебре "},
+            {"kind": "math", "latex": "F^{(l)}", "display_mode": "inline"},
+            {"kind": "text", "content": " справедливы соотношения Фробениуса (6). Там же отмечался вопрос о нахождении наименьшего возможного числа "},
+            {"kind": "math", "latex": "q_0", "display_mode": "inline"},
+            {"kind": "text", "content": ". Целью данной заметки является нахождение такого числа "},
+            {"kind": "math", "latex": "q_0", "display_mode": "inline"},
+            {"kind": "text", "content": "."}
+          ]
+        }
+      },
+      "visual": {"page": 2, "bbox": null},
+      "graph": {
+        "depends_on": [{"ref": "block:eq-1", "relation": "generalizes"}],
+        "referenced_by": ["block:thm-1", "block:thm-2"]
+      }
+    },
+
+    {
+      "block_id": "block:thm-1",
+      "kind": "theorem",
+      "classification": {
+        "type": "theorem",
+        "subtype": "characterization",
+        "rhetorical_role": "main_result",
+        "self_contained": false
+      },
+      "content": {
+        "label": "Теорема 1",
+        "label_number": 1,
+        "statement": {
+          "spans": [
+            {"kind": "text", "content": "Пусть "},
+            {"kind": "math", "latex": "F^{(l)}", "display_mode": "inline"},
+            {"kind": "text", "content": " — свободная Ли нильпотентная класса "},
+            {"kind": "math", "latex": "l", "display_mode": "inline"},
+            {"kind": "text", "content": " алгебра над полем конечной характеристики "},
+            {"kind": "math", "latex": "p", "display_mode": "inline"},
+            {"kind": "text", "content": ", "},
+            {"kind": "math", "latex": "s \\geq 1", "display_mode": "inline"},
+            {"kind": "text", "content": ". В алгебре "},
+            {"kind": "math", "latex": "F^{(l)}", "display_mode": "inline"},
+            {"kind": "text", "content": " выполнено аддитивное соотношение Фробениуса (6) тогда и только тогда, когда"}
+          ]
+        },
+        "conclusion_equation": {
+          "label": "(7)",
+          "label_number": 7,
+          "latex": "l \\leq p^s - p^{s-1} + 1",
+          "display_mode": "display",
+          "numbered": true
+        },
+        "logical_form": {
+          "type": "iff",
+          "left": "F^{(l)} satisfies (a+b)^{p^s} = a^{p^s} + b^{p^s}",
+          "right": "l \\leq p^s - p^{s-1} + 1"
+        }
+      },
+      "visual": {"page": 2, "bbox": null},
+      "graph": {
+        "depends_on": [
+          {"ref": "block:notation-1", "relation": "uses_notation"},
+          {"ref": "block:eq-6", "relation": "references_equation"}
+        ],
+        "proved_by": "block:proof-thm-1",
+        "referenced_by": ["block:thm-2", "block:proof-thm-2"]
+      }
+    },
+
+    {
+      "block_id": "block:thm-2",
+      "kind": "theorem",
+      "classification": {
+        "type": "theorem",
+        "subtype": "implication",
+        "rhetorical_role": "main_result",
+        "self_contained": false
+      },
+      "content": {
+        "label": "Теорема 2",
+        "label_number": 2,
+        "statement": {
+          "spans": [
+            {"kind": "text", "content": "Пусть "},
+            {"kind": "math", "latex": "F^{(l)}", "display_mode": "inline"},
+            {"kind": "text", "content": " — свободная Ли нильпотентная класса "},
+            {"kind": "math", "latex": "l", "display_mode": "inline"},
+            {"kind": "text", "content": " алгебра над полем конечной характеристики "},
+            {"kind": "math", "latex": "p", "display_mode": "inline"},
+            {"kind": "text", "content": ", "},
+            {"kind": "math", "latex": "s \\geq 1", "display_mode": "inline"},
+            {"kind": "text", "content": ". В алгебре "},
+            {"kind": "math", "latex": "F^{(l)}", "display_mode": "inline"},
+            {"kind": "text", "content": " мультипликативное соотношение Фробениуса (6) является следствием аддитивного соотношения."}
+          ]
+        },
+        "logical_form": {
+          "type": "implication",
+          "premise": "F^{(l)} satisfies (a+b)^{p^s} = a^{p^s} + b^{p^s}",
+          "conclusion": "F^{(l)} satisfies (ab)^{p^s} = a^{p^s} b^{p^s}"
+        }
+      },
+      "visual": {"page": 2, "bbox": null},
+      "graph": {
+        "depends_on": [
+          {"ref": "block:notation-1", "relation": "uses_notation"},
+          {"ref": "block:eq-6", "relation": "references_equation"},
+          {"ref": "block:thm-1", "relation": "uses_theorem"}
+        ],
+        "proved_by": "block:proof-thm-2",
+        "specializes_from": {"ref": "ref:4", "condition": "l \\leq p"}
+      }
+    },
+
+    {
+      "block_id": "block:remark-special-cases",
+      "kind": "remark",
+      "classification": {
+        "type": "remark",
+        "subtype": "scope_extension",
+        "rhetorical_role": "commentary"
+      },
+      "content": {
+        "spans": [
+          {"kind": "text", "content": "В случае "},
+          {"kind": "math", "latex": "l \\leq p", "display_mode": "inline"},
+          {"kind": "text", "content": " теорема 2 доказана в "},
+          {"kind": "citation", "ref": "ref:4"},
+          {"kind": "text", "content": ". Ясно, что теоремы 1 и 2 справедливы для альтернативных алгебр."}
+        ]
+      },
+      "visual": {"page": 2, "bbox": null}
+    },
+
+    {
+      "block_id": "block:remark-1",
+      "kind": "remark",
+      "classification": {
+        "type": "remark",
+        "subtype": "auxiliary_result",
+        "rhetorical_role": "side_result",
+        "is_numbered": true
+      },
+      "content": {
+        "label": "Замечание 1",
+        "label_number": 1,
+        "statement": {
+          "spans": [
+            {"kind": "text", "content": "Пусть "},
+            {"kind": "math", "latex": "C", "display_mode": "inline"},
+            {"kind": "text", "content": " — коммутативная алгебра с ассоциативными степенями над полем характеристики "},
+            {"kind": "math", "latex": "p \\neq 2", "display_mode": "inline"},
+            {"kind": "text", "content": ", "},
+            {"kind": "math", "latex": "q = p^s", "display_mode": "inline"},
+            {"kind": "text", "content": ". Если "},
+            {"kind": "math", "latex": "(a+b)^q = a^q + b^q", "display_mode": "inline"},
+            {"kind": "text", "content": " для любых "},
+            {"kind": "math", "latex": "a, b \\in C", "display_mode": "inline"},
+            {"kind": "text", "content": ", то "},
+            {"kind": "math", "latex": "(ab)^q = a^q b^q", "display_mode": "inline"},
+            {"kind": "text", "content": "."}
+          ]
+        },
+        "logical_form": {
+          "type": "implication",
+          "premise": "(a+b)^q = a^q + b^q for all a,b in C",
+          "conclusion": "(ab)^q = a^q b^q for all a,b in C",
+          "side_conditions": ["C commutative", "power-associative", "char(K) != 2"]
+        }
+      },
+      "visual": {"page": 2, "bbox": null},
+      "graph": {
+        "proved_by": "block:proof-remark-1"
+      }
+    },
+
+    {
+      "block_id": "block:proof-remark-1",
+      "kind": "proof",
+      "classification": {
+        "type": "proof",
+        "rhetorical_role": "justification"
+      },
+      "content": {
+        "proves": "block:remark-1",
+        "intro_ru": "В самом деле, так как 2^q ≡ 2 (mod p) и (-1)^q = -1, имеем",
+        "steps": [
+          {
+            "step_id": "s1",
+            "role": "key_identity",
+            "content_latex": "2(ab)^q = ((a+b)^2 - a^2 - b^2)^q",
+            "justification_ru": "алгебраическое тождество в коммутативной алгебре"
+          },
+          {
+            "step_id": "s2",
+            "role": "computation",
+            "content_latex": "= ((a+b)^q)^2 - a^{2q} - b^{2q}",
+            "justification_ru": "применение аддитивного соотношения Фробениуса (по предположению)"
+          },
+          {
+            "step_id": "s3",
+            "role": "computation",
+            "content_latex": "= (a^q + b^q)^2 - a^{2q} - b^{2q} = 2 a^q \\cdot b^q",
+            "justification_ru": "ещё раз аддитивное соотношение и раскрытие квадрата"
+          }
+        ],
+        "conclusion_ru": "В частности, в йордановой алгебре мультипликативное соотношение Фробениуса является следствием аддитивного соотношения."
+      },
+      "visual": {"page": 3, "bbox": null}
+    },
+
+    {
+      "block_id": "block:open-question-1",
+      "kind": "open_question",
+      "classification": {
+        "type": "open_question",
+        "rhetorical_role": "outlook"
+      },
+      "content": {
+        "spans": [
+          {"kind": "text", "content": "Вопрос о справедливости аналогов теоремы 1 для правоальтернативных и йордановых алгебр пока остаётся открытым."}
+        ]
+      },
+      "visual": {"page": 3, "bbox": null}
+    },
+
+    {
+      "block_id": "block:section-2",
+      "kind": "section_header",
+      "classification": {"type": "section_header", "rhetorical_role": "structural"},
+      "content": {"label": "2. Вес многочлена", "level": 1},
+      "visual": {"page": 3, "bbox": null}
+    },
+
+    {
+      "block_id": "block:def-weight-setup",
+      "kind": "setup",
+      "classification": {
+        "type": "setup",
+        "rhetorical_role": "preliminaries"
+      },
+      "content": {
+        "spans": [
+          {"kind": "text", "content": "Пусть "},
+          {"kind": "math", "latex": "F", "display_mode": "inline"},
+          {"kind": "text", "content": " и "},
+          {"kind": "math", "latex": "L", "display_mode": "inline"},
+          {"kind": "text", "content": " — свободная ассоциативная и свободная алгебра Ли над множеством "},
+          {"kind": "math", "latex": "X = \\{x, y\\}", "display_mode": "inline"},
+          {"kind": "text", "content": " свободных порождающих соответственно. Так как алгебра "},
+          {"kind": "math", "latex": "L", "display_mode": "inline"},
+          {"kind": "text", "content": " изоморфна подалгебре коммутаторной алгебры "},
+          {"kind": "math", "latex": "[F]", "display_mode": "inline"},
+          {"kind": "text", "content": ", порождённой множеством "},
+          {"kind": "math", "latex": "X", "display_mode": "inline"},
+          {"kind": "text", "content": ", будем считать, что "},
+          {"kind": "math", "latex": "L", "display_mode": "inline"},
+          {"kind": "text", "content": " совпадает с указанной подалгеброй."}
+        ]
+      },
+      "visual": {"page": 3, "bbox": null}
+    },
+
+    {
+      "block_id": "block:basis-properties",
+      "kind": "definition",
+      "classification": {
+        "type": "definition",
+        "subtype": "structural",
+        "rhetorical_role": "preliminaries"
+      },
+      "content": {
+        "intro_ru": "Пусть {..., e_α, ...} — аддитивный базис алгебры Ли L. При этом можно считать, что базисные элементы обладают свойствами:",
+        "items": [
+          {"id": "1", "latex": "x, y \\text{ — базисные элементы и } X = \\{x, y\\}"},
+          {"id": "2", "latex": "\\text{базисные элементы — лиевы одночлены над } X, \\text{ упорядочены: } e_\\alpha < e_\\beta \\text{ если } \\alpha < \\beta"},
+          {"id": "3", "latex": "e_\\alpha < e_\\beta \\text{ если } \\deg(e_\\alpha) > \\deg(e_\\beta)"}
+        ]
+      },
+      "visual": {"page": 3, "bbox": null}
+    },
+
+    {
+      "block_id": "block:pbw-consequence",
+      "kind": "claim",
+      "classification": {
+        "type": "claim",
+        "subtype": "consequence",
+        "rhetorical_role": "preliminaries"
+      },
+      "content": {
+        "intro_ru": "Из теоремы Пуанкаре–Биркгофа–Витта вытекает, что всякий элемент алгебры F однозначно представим в виде линейной комбинации единицы и правильных слов вида",
+        "central_equation": {
+          "label": "(8)",
+          "label_number": 8,
+          "latex": "\\pi_i = e_{i_1} e_{i_2} \\cdots e_{i_t}",
+          "display_mode": "display",
+          "numbered": true,
+          "context_after_ru": "где t ≥ 1, e_{i_1} ≤ ... ≤ e_{i_t}; в слове π_i элементы e_{i_j} перемножаются в алгебре F. Иначе говоря, правильные слова составляют аддитивный базис алгебры F над полем K."
+        }
+      },
+      "visual": {"page": 3, "bbox": null},
+      "graph": {
+        "depends_on": [{"ref": "ref:3", "relation": "external_theorem", "named": "теорема Пуанкаре–Биркгофа–Витта"}]
+      }
+    },
+
+    {
+      "block_id": "block:def-weight",
+      "kind": "definition",
+      "classification": {
+        "type": "definition",
+        "subtype": "numerical_invariant",
+        "rhetorical_role": "central_concept"
+      },
+      "content": {
+        "label": null,
+        "defined_term": "вес многочлена",
+        "intro_ru": "Следуя [5], напомним понятие веса wt(a) многочлена a ∈ F.",
+        "items": [
+          {
+            "case": "коммутатор",
+            "latex": "\\mathrm{wt}(e_i) = \\deg_L(e_i), \\quad e_i \\in L"
+          },
+          {
+            "case": "правильное слово",
+            "latex": "\\mathrm{wt}(\\pi_i) = \\left( \\sum_{j=1}^{t} \\mathrm{wt}(e_{i_j}) \\right) - (t - 1)"
+          },
+          {
+            "case": "произвольный элемент",
+            "definition_ru": "вес wt(a) элемента a ∈ F — наименьший из весов правильных слов π_i, входящих в разложение a = Σ α_i π_i, где 0 ≠ α_i ∈ K"
+          }
+        ],
+        "attribution": "ref:5"
+      },
+      "visual": {"page": 3, "bbox": null},
+      "graph": {
+        "depends_on": [
+          {"ref": "block:pbw-consequence", "relation": "uses"},
+          {"ref": "ref:5", "relation": "external_citation"}
+        ],
+        "referenced_by": ["block:lem-1", "block:proof-thm-1"]
+      }
+    },
+
+    {
+      "block_id": "block:lem-1",
+      "kind": "lemma",
+      "classification": {
+        "type": "lemma",
+        "subtype": "characterization",
+        "rhetorical_role": "key_tool"
+      },
+      "content": {
+        "label": "Лемма 1",
+        "label_number": 1,
+        "statement": {
+          "spans": [
+            {"kind": "text", "content": "Многочлен от двух переменных "},
+            {"kind": "math", "latex": "f(x_1, x_2) \\in F", "display_mode": "inline"},
+            {"kind": "text", "content": " является тождеством свободной Ли нильпотентной алгебры "},
+            {"kind": "math", "latex": "F^{(n)}", "display_mode": "inline"},
+            {"kind": "text", "content": " тогда и только тогда, когда "},
+            {"kind": "math", "latex": "\\mathrm{wt}(f) \\geq n", "display_mode": "inline"},
+            {"kind": "text", "content": "."}
+          ]
+        },
+        "logical_form": {
+          "type": "iff",
+          "left": "f is identity of F^{(n)}",
+          "right": "wt(f) >= n"
+        }
+      },
+      "visual": {"page": 3, "bbox": null},
+      "graph": {
+        "depends_on": [
+          {"ref": "block:def-weight", "relation": "uses_definition"},
+          {"ref": "ref:5", "relation": "external_citation", "note": "частный случай теоремы 2"}
+        ],
+        "proved_by": null,
+        "proof_status": "cited",
+        "proof_attribution": "ref:5",
+        "referenced_by": ["block:proof-thm-1"]
+      }
+    },
+
+    {
+      "block_id": "block:section-3",
+      "kind": "section_header",
+      "classification": {"type": "section_header", "rhetorical_role": "structural"},
+      "content": {"label": "3. Доказательство теоремы 1", "level": 1},
+      "visual": {"page": 4, "bbox": null}
+    },
+
+    {
+      "block_id": "block:convention-3",
+      "kind": "convention",
+      "classification": {
+        "type": "convention",
+        "rhetorical_role": "preliminaries"
+      },
+      "content": {
+        "spans": [
+          {"kind": "text", "content": "Элементы, пропорциональные коммутаторам, будем снова называть коммутаторами. Всюду ниже через "},
+          {"kind": "math", "latex": "v_i", "display_mode": "inline"},
+          {"kind": "text", "content": " обозначаются коммутаторы степени "},
+          {"kind": "math", "latex": "p^i", "display_mode": "inline"},
+          {"kind": "text", "content": " от переменных "},
+          {"kind": "math", "latex": "a", "display_mode": "inline"},
+          {"kind": "text", "content": " и "},
+          {"kind": "math", "latex": "b", "display_mode": "inline"},
+          {"kind": "text", "content": "; сами элементы "},
+          {"kind": "math", "latex": "a", "display_mode": "inline"},
+          {"kind": "text", "content": " и "},
+          {"kind": "math", "latex": "b", "display_mode": "inline"},
+          {"kind": "text", "content": " можно считать свободными порождающими ассоциативной алгебры."}
+        ]
+      },
+      "visual": {"page": 4, "bbox": null}
+    },
+
+    {
+      "block_id": "block:lem-2",
+      "kind": "lemma",
+      "classification": {
+        "type": "lemma",
+        "subtype": "computational",
+        "rhetorical_role": "key_tool"
+      },
+      "content": {
+        "label": "Лемма 2",
+        "label_number": 2,
+        "statement": {
+          "spans": [
+            {"kind": "text", "content": "Для "},
+            {"kind": "math", "latex": "s \\geq 1", "display_mode": "inline"},
+            {"kind": "text", "content": " и подходящих коммутаторов "},
+            {"kind": "math", "latex": "v_i", "display_mode": "inline"},
+            {"kind": "text", "content": " от переменных "},
+            {"kind": "math", "latex": "a", "display_mode": "inline"},
+            {"kind": "text", "content": " и "},
+            {"kind": "math", "latex": "b", "display_mode": "inline"},
+            {"kind": "text", "content": " верно равенство"}
+          ]
+        },
+        "central_equation": {
+          "label": "(9)",
+          "label_number": 9,
+          "latex": "(a+b)^{p^s} = a^{p^s} + b^{p^s} + \\sum_v \\sum_{i \\geq 1}^{s} v_i^{p^{s-i}}",
+          "display_mode": "display",
+          "numbered": true
+        },
+        "side_conditions": {
+          "spans": [
+            {"kind": "text", "content": "где знак "},
+            {"kind": "math", "latex": "\\sum_v", "display_mode": "inline"},
+            {"kind": "text", "content": " означает суммирование по всевозможным коммутаторам, причём среди элементов "},
+            {"kind": "math", "latex": "v_i", "display_mode": "inline"},
+            {"kind": "text", "content": " обязательно присутствует коммутатор "},
+            {"kind": "math", "latex": "u = [a, b, \\ldots, b]", "display_mode": "inline"},
+            {"kind": "text", "content": " с коэффициентом 1."}
+          ]
+        }
+      },
+      "visual": {"page": 4, "bbox": null},
+      "graph": {
+        "depends_on": [
+          {"ref": "block:eq-2", "relation": "uses_identity"},
+          {"ref": "block:eq-3", "relation": "uses_identity"}
+        ],
+        "proved_by": "block:proof-lem-2",
+        "referenced_by": ["block:proof-thm-1"]
+      }
+    },
+
+    {
+      "block_id": "block:proof-lem-2",
+      "kind": "proof",
+      "classification": {
+        "type": "proof",
+        "subtype": "induction",
+        "rhetorical_role": "justification"
+      },
+      "content": {
+        "proves": "block:lem-2",
+        "proof_method": "induction_on_s",
+        "steps": [
+          {
+            "step_id": "s1",
+            "role": "preparatory_observation",
+            "content_ru": "Заметим сначала, что в силу (2) всякий коммутатор степени p от элементов вида",
+            "content_latex": "v_i^{p^{s-i}}, \\quad 0 \\leq i \\leq s",
+            "equation_label": "(10)",
+            "equation_label_number": 10,
+            "follow_up_ru": "является суммой коммутаторов степени p^{s+1} от переменных a и b.",
+            "justification_refs": ["block:eq-2"]
+          },
+          {
+            "step_id": "s2",
+            "role": "induction_strategy",
+            "content_ru": "Докажем равенство (9) индукцией по s."
+          },
+          {
+            "step_id": "s3",
+            "role": "induction_base",
+            "content_ru": "Основанием индукции при s = 1 является равенство (3).",
+            "justification_refs": ["block:eq-3"]
+          },
+          {
+            "step_id": "s4",
+            "role": "induction_step",
+            "content_ru": "Сделав индуктивное предположение, рассмотрим (a+b)^{p^{s+1}}. В силу (3) и замечания относительно коммутаторов от элементов вида (10) получаем соотношение (9) для p^{s+1}.",
+            "justification_refs": ["block:eq-3"]
+          }
+        ],
+        "end_marker": "implicit"
+      },
+      "visual": {"page": 4, "bbox": null}
+    },
+
+    {
+      "block_id": "block:proof-thm-1",
+      "kind": "proof",
+      "classification": {
+        "type": "proof",
+        "subtype": "by_contradiction",
+        "rhetorical_role": "main_proof"
+      },
+      "content": {
+        "proves": "block:thm-1",
+        "intro_ru": "Докажем теперь теорему 1, т.е. выполнение аддитивного соотношения (6) в алгебре F^{(l)} равносильно выполнению неравенства (7).",
+        "proof_method": "contradiction_via_weight",
+        "direction_proved": "necessity",
+        "steps": [
+          {
+            "step_id": "s1",
+            "role": "assumption",
+            "content_ru": "Допустим, что в алгебре F^{(l)} выполнено аддитивное соотношение (6); тогда в силу (9) верно равенство",
+            "equation": {
+              "label": "(11)",
+              "label_number": 11,
+              "latex": "\\sum_v \\sum_{i \\geq 1}^{s} v_i^{p^{s-i}} = 0",
+              "display_mode": "display",
+              "numbered": true
+            },
+            "justification_refs": ["block:lem-2"]
+          },
+          {
+            "step_id": "s2",
+            "role": "setup",
+            "content_ru": "Положим n = p^s - p^{s-1} + 2. Заметим, что",
+            "content_latex": "\\mathrm{wt}(v_i^{p^{s-i}}) \\geq p^i \\cdot p^{s-i} - (p^{s-i} - 1) = p^s - (p^{s-i} - 1)"
+          },
+          {
+            "step_id": "s3",
+            "role": "case_analysis",
+            "content_ru": "Значит, при i ≥ 2",
+            "content_latex": "\\mathrm{wt}(v_i^{p^{s-i}}) \\geq p^s - (p^{s-i} - 1) \\geq n"
+          },
+          {
+            "step_id": "s4",
+            "role": "reduction",
+            "content_ru": "Отсюда в силу равенства (11) и леммы 1 в алгебре F^{(n)} для свободных порождающих a, b верно тождество",
+            "equation": {
+              "label": "(12)",
+              "label_number": 12,
+              "latex": "\\sum_v v^{p^{s-1}} = 0",
+              "display_mode": "display",
+              "numbered": true
+            },
+            "follow_up_ru": "где суммирование ведётся по коммутаторам степени p и среди них обязательно присутствует коммутатор u = [a, b, ..., b].",
+            "justification_refs": ["block:lem-1", "block:lem-2"]
+          },
+          {
+            "step_id": "s5",
+            "role": "isolation",
+            "content_ru": "Рассмотрим однородную компоненту g левой части тождества (12) минимальной степени по переменной a (эта степень равна значению p^{s-1}). Ясно, что g = u^{p^{s-1}}.",
+            "content_latex": "g = u^{p^{s-1}}"
+          },
+          {
+            "step_id": "s6",
+            "role": "invocation_of_homogeneity",
+            "content_ru": "Поскольку многообразие алгебр с тождеством LN(n) однородно [6], то g = 0.",
+            "justification_refs": ["ref:6"]
+          },
+          {
+            "step_id": "s7",
+            "role": "weight_computation",
+            "content_ru": "Так как",
+            "content_latex": "\\mathrm{wt}(g) = p \\cdot p^{s-1} - (p^{s-1} - 1) = p^s - p^{s-1} + 1 = n - 1"
+          },
+          {
+            "step_id": "s8",
+            "role": "contradiction",
+            "content_ru": "получаем противоречие с леммой 1.",
+            "justification_refs": ["block:lem-1"]
+          },
+          {
+            "step_id": "s9",
+            "role": "conclusion",
+            "content_ru": "Из приведённых выше рассуждений следует, что аддитивное соотношение (6) является следствием тождества LN(p^s - p^{s-1} + 1)."
+          }
+        ],
+        "end_marker": "Тем самым теорема 1 доказана.",
+        "remark_ru": "В тексте доказывается только направление 'если выполнено (6) в F^{(l)}, то l ≤ p^s - p^{s-1} + 1'. Обратное направление (достаточность) следует из того, что (6) является следствием LN(p^s - p^{s-1} + 1) — это вытекает из шага s9."
+      },
+      "visual": {"page": 4, "bbox": null}
+    },
+
+    {
+      "block_id": "block:section-4",
+      "kind": "section_header",
+      "classification": {"type": "section_header", "rhetorical_role": "structural"},
+      "content": {"label": "4. Доказательство теоремы 2", "level": 1},
+      "visual": {"page": 5, "bbox": null}
+    },
+
+    {
+      "block_id": "block:proof-thm-2",
+      "kind": "proof",
+      "classification": {
+        "type": "proof",
+        "subtype": "case_split",
+        "rhetorical_role": "main_proof"
+      },
+      "content": {
+        "proves": "block:thm-2",
+        "intro_ru": "Пусть в алгебре F^{(l)} выполнено аддитивное соотношение Фробениуса (6). Тогда по теореме 1 верно неравенство (7). Значит, достаточно доказать, что в алгебре F^{(m)} при m = p^s - p^{s-1} + 1 верно равенство (ab)^{p^s} = a^{p^s} b^{p^s} для любых a, b.",
+        "case_split": [
+          {
+            "case_id": "case-p2",
+            "case_label": "4.1. Случай p = 2",
+            "subproof_id": "block:proof-thm-2-case-p2"
+          },
+          {
+            "case_id": "case-p-odd",
+            "case_label": "4.2. Случай p ≠ 2",
+            "subproof_id": "block:proof-thm-2-case-p-odd"
+          }
+        ],
+        "end_marker": "Тем самым, теорема 2 полностью доказана."
+      },
+      "visual": {"page": 5, "bbox": null}
+    },
+
+    {
+      "block_id": "block:proof-thm-2-case-p2",
+      "kind": "proof",
+      "classification": {
+        "type": "proof",
+        "subtype": "induction",
+        "rhetorical_role": "case_proof",
+        "is_subproof_of": "block:proof-thm-2"
+      },
+      "content": {
+        "case_label": "4.1. Случай p = 2",
+        "steps": [
+          {
+            "step_id": "s1",
+            "role": "key_identity",
+            "content_ru": "В этом случае имеем",
+            "derivation_latex": "(xy)^2 + x^2 y^2 = xyxy + xxyy = x[x,y]y",
+            "equation": {
+              "label": "(13)",
+              "label_number": 13,
+              "latex": "(xy)^2 + x^2 y^2 = x[x, y] y",
+              "display_mode": "display",
+              "numbered": true
+            }
+          },
+          {
+            "step_id": "s2",
+            "role": "induction_target",
+            "content_ru": "Докажем индукцией по s справедливость равенства",
+            "equation": {
+              "label": "(14)",
+              "label_number": 14,
+              "latex": "(ab)^{2^s} + a^{2^s} b^{2^s} \\in T^{(m)}, \\quad m = 2^{s-1} + 1",
+              "display_mode": "display",
+              "numbered": true
+            }
+          },
+          {
+            "step_id": "s3",
+            "role": "induction_base",
+            "content_ru": "При s = 1 соотношение (14) вытекает из (13).",
+            "justification_refs": ["block:proof-thm-2-case-p2:s1"]
+          },
+          {
+            "step_id": "s4",
+            "role": "induction_hypothesis",
+            "content_ru": "Допустим, что для подходящего t ∈ T^{(m)} верно равенство (ab)^{2^s} + a^{2^s} b^{2^s} = t."
+          },
+          {
+            "step_id": "s5",
+            "role": "computation",
+            "content_ru": "Тогда a^{2^s} b^{2^s} = (ab)^{2^s} + t и после возведения в квадрат обеих частей последнего равенства получаем",
+            "content_latex": "(a^{2^s} b^{2^s})^2 = (ab)^{2^{s+1}} + t^2 + [t, (ab)^{2^s}]"
+          },
+          {
+            "step_id": "s6",
+            "role": "computation",
+            "content_ru": "С другой стороны, в силу (13) имеем",
+            "content_latex": "(a^{2^s} b^{2^s})^2 = a^{2^{s+1}} b^{2^{s+1}} + a^{2^s} [a^{2^s}, b^{2^s}] b^{2^s}"
+          },
+          {
+            "step_id": "s7",
+            "role": "combining",
+            "content_ru": "Из двух последних равенств получаем",
+            "equation": {
+              "label": "(15)",
+              "label_number": 15,
+              "latex": "(ab)^{2^{s+1}} + a^{2^{s+1}} b^{2^{s+1}} = t^2 + [t, (ab)^{2^s}] + a^{2^s} [a^{2^s}, b^{2^s}] b^{2^s}",
+              "display_mode": "display",
+              "numbered": true,
+              "side_condition_ru": "где t ∈ T^{(m)}"
+            }
+          },
+          {
+            "step_id": "s8",
+            "role": "membership_check",
+            "content_ru": "Покажем, что правая часть равенства (15) лежит в T^{(n)}, где n = 2^s + 1.",
+            "subitems": [
+              {"id": "term-1", "content_ru": "первое слагаемое в силу (5) лежит в T^{(n_1)}, где n_1 = 2m - 1 = 2(2^{s-1} + 1) - 1 = n", "justification_refs": ["block:eq-5"]},
+              {"id": "term-2", "content_ru": "второе слагаемое в силу (2) лежит в T^{(n_2)}, где n_2 = m + 2^s ≥ n", "justification_refs": ["block:eq-2"]},
+              {"id": "term-3", "content_ru": "третье слагаемое также в силу (2) лежит в T^{(n_3)}, где n_3 = 2 · 2^s ≥ n", "justification_refs": ["block:eq-2"]}
+            ]
+          },
+          {
+            "step_id": "s9",
+            "role": "conclusion",
+            "content_ru": "Тем самым, соотношение (14) доказано по индукции, значит, теорема 2 справедлива для p = 2."
+          }
+        ]
+      },
+      "visual": {"page": 5, "bbox": null}
+    },
+
+    {
+      "block_id": "block:proof-thm-2-case-p-odd",
+      "kind": "proof",
+      "classification": {
+        "type": "proof",
+        "subtype": "algebraic_manipulation",
+        "rhetorical_role": "case_proof",
+        "is_subproof_of": "block:proof-thm-2"
+      },
+      "content": {
+        "case_label": "4.2. Случай p ≠ 2",
+        "attribution_ru": "Дальнейшие рассуждения следуют работе [4] и приводятся только для полноты изложения.",
+        "attribution_ref": "ref:4",
+        "steps": [
+          {
+            "step_id": "s1",
+            "role": "setup",
+            "content_ru": "Пусть q = p^s, s ≥ 1. Напомним, что в алгебре F^{(m)} верно соотношение (a+b)^q = a^q + b^q для любых a, b, где m = p^s - p^{s-1} + 1."
+          },
+          {
+            "step_id": "s2",
+            "role": "substitution",
+            "content_ru": "Положим",
+            "content_latex": "x = \\tfrac{1}{2}(a+b), \\quad y = \\tfrac{1}{2}(a - b)",
+            "follow_up_latex": "a = \\tfrac{1}{2}(x+y), \\quad b = \\tfrac{1}{2}(x-y)"
+          },
+          {
+            "step_id": "s3",
+            "role": "invocation",
+            "content_ru": "В силу малой теоремы Ферма 2^p ≡ 2 (mod p). Значит, 2^q ≡ 2 (mod p).",
+            "justification_ru": "малая теорема Ферма"
+          },
+          {
+            "step_id": "s4",
+            "role": "computation",
+            "content_ru": "Имеем",
+            "content_latex": "4(ab)^q = (2a \\cdot 2b)^q = ((x+y)(x-y))^q = (x^2 - y^2 - [x,y])^q = x^{2q} - y^{2q} - [x,y]^q"
+          },
+          {
+            "step_id": "s5",
+            "role": "computation",
+            "content_latex": "4(a^q b^q) = (2a)^q (2b)^q = (x+y)^q (x-y)^q = (x^q + y^q)(x^q - y^q) = x^{2q} - y^{2q} - [x^q, y^q]"
+          },
+          {
+            "step_id": "s6",
+            "role": "vanishing_terms",
+            "content_ru": "Для завершения доказательства осталось заметить, что [x_1, x_2]^q = 0 и [x_1^q, x_2^q] = 0.",
+            "justifications": [
+              {"claim_latex": "[x_1, x_2]^q = 0", "reason_ru": "верно в силу (4), поскольку q ≥ m", "justification_refs": ["block:eq-4"]},
+              {"claim_latex": "[x_1^q, x_2^q] = 0", "reason_ru": "верно в силу (2) и свойства 2q ≥ m", "justification_refs": ["block:eq-2"]}
+            ]
+          },
+          {
+            "step_id": "s7",
+            "role": "conclusion",
+            "content_ru": "Тем самым, теорема 2 полностью доказана."
+          }
+        ]
+      },
+      "visual": {"page": 6, "bbox": null}
+    }
+  ],
+
+  "bibliography": [
+    {
+      "ref_id": "ref:1",
+      "label": "[1]",
+      "type": "article",
+      "authors": [{"name": "S. A. Jennings"}],
+      "title": "On rings whose associated Lie rings are nilpotent",
+      "journal": "Bull. Amer. Math. Soc.",
+      "volume": "53",
+      "issue": "6",
+      "year": 1947,
+      "pages": [593, 597]
+    },
+    {
+      "ref_id": "ref:2",
+      "label": "[2]",
+      "type": "article",
+      "authors": [{"name_ru": "В. Н. Латышев"}],
+      "title_ru": "О выборе базы в одном T-идеале",
+      "journal_ru": "Сиб. матем. журн.",
+      "volume": "4",
+      "issue": "5",
+      "year": 1963,
+      "pages": [1122, 1127]
+    },
+    {
+      "ref_id": "ref:3",
+      "label": "[3]",
+      "type": "book",
+      "authors": [{"name": "N. Jacobson"}],
+      "title": "Lie Algebras",
+      "publisher": "Interscience",
+      "place": "New York-London",
+      "year": 1962
+    },
+    {
+      "ref_id": "ref:4",
+      "label": "[4]",
+      "type": "article",
+      "authors": [
+        {"name_ru": "А. В. Гришин"},
+        {"name_ru": "Л. М. Цыбуля"},
+        {"name_ru": "А. А. Шокола"}
+      ],
+      "title_ru": "О T-пространствах и соотношениях в относительно свободных лиевски нильпотентных ассоциативных алгебрах",
+      "journal_ru": "Фундамент. и прикл. матем.",
+      "volume": "16",
+      "issue": "3",
+      "year": 2010,
+      "pages": [135, 148]
+    },
+    {
+      "ref_id": "ref:5",
+      "label": "[5]",
+      "type": "article",
+      "authors": [{"name_ru": "С. В. Пчелинцев"}],
+      "title_ru": "Относительно свободные ассоциативные Ли нильпотентные алгебры ранга 3",
+      "journal_ru": "Сиб. электрон. матем. изв.",
+      "volume": "16",
+      "year": 2019,
+      "pages": [1937, 1946]
+    },
+    {
+      "ref_id": "ref:6",
+      "label": "[6]",
+      "type": "book",
+      "authors": [
+        {"name_ru": "К. А. Жевлаков"},
+        {"name_ru": "А. М. Слинько"},
+        {"name_ru": "И. П. Шестаков"},
+        {"name_ru": "А. И. Ширшов"}
+      ],
+      "title_ru": "Кольца, близкие к ассоциативным",
+      "publisher_ru": "Наука",
+      "place_ru": "М.",
+      "year": 1978
+    }
+  ],
+
+  "dependency_graph": {
+    "main_results": ["block:thm-1", "block:thm-2"],
+    "edges": [
+      {"from": "block:thm-1", "to": "block:lem-1", "relation": "uses"},
+      {"from": "block:thm-1", "to": "block:lem-2", "relation": "uses"},
+      {"from": "block:thm-1", "to": "block:def-weight", "relation": "uses_definition"},
+      {"from": "block:thm-2", "to": "block:thm-1", "relation": "uses"},
+      {"from": "block:thm-2", "to": "block:eq-2", "relation": "uses_identity"},
+      {"from": "block:thm-2", "to": "block:eq-4", "relation": "uses_identity"},
+      {"from": "block:thm-2", "to": "block:eq-5", "relation": "uses_identity"},
+      {"from": "block:lem-2", "to": "block:eq-2", "relation": "uses_identity"},
+      {"from": "block:lem-2", "to": "block:eq-3", "relation": "uses_identity"},
+      {"from": "block:lem-1", "to": "block:def-weight", "relation": "uses_definition"},
+      {"from": "block:lem-1", "to": "ref:5", "relation": "external_proof"},
+      {"from": "block:def-weight", "to": "block:pbw-consequence", "relation": "uses"},
+      {"from": "block:pbw-consequence", "to": "ref:3", "relation": "external_theorem"}
+    ]
+  },
+
+  "generation_pairs": [
+    {
+      "task": "statement_to_proof",
+      "input_block": "block:thm-1",
+      "output_block": "block:proof-thm-1"
+    },
+    {
+      "task": "statement_to_proof",
+      "input_block": "block:thm-2",
+      "output_block": "block:proof-thm-2"
+    },
+    {
+      "task": "statement_to_proof",
+      "input_block": "block:lem-2",
+      "output_block": "block:proof-lem-2"
+    },
+    {
+      "task": "statement_to_proof",
+      "input_block": "block:remark-1",
+      "output_block": "block:proof-remark-1"
+    },
+    {
+      "task": "informal_to_formal",
+      "input_ru": "Пусть F — относительно свободная Ли нильпотентная алгебра класса l над полем характеристики p. Тогда аддитивное соотношение Фробениуса для p^s выполнено в F тогда и только тогда, когда l не превосходит p^s - p^{s-1} + 1.",
+      "output_latex": "F^{(l)} \\models (a+b)^{p^s} = a^{p^s} + b^{p^s} \\iff l \\leq p^s - p^{s-1} + 1"
+    },
+    {
+      "task": "next_step",
+      "input_proof_id": "block:proof-thm-1",
+      "input_through_step": "s5",
+      "output_step": "s6"
+    },
+    {
+      "task": "fill_gap",
+      "input_proof_id": "block:proof-thm-2-case-p2",
+      "masked_step": "s7",
+      "output_step": "s7"
+    },
+    {
+      "task": "classify_block_type",
+      "input_block": "block:lem-2",
+      "output_label": "lemma"
+    },
+    {
+      "task": "classify_block_role",
+      "input_block": "block:lem-2",
+      "output_label": "key_tool"
+    },
+    {
+      "task": "classify_proof_method",
+      "input_block": "block:proof-thm-1",
+      "output_label": "by_contradiction"
+    },
+    {
+      "task": "classify_proof_method",
+      "input_block": "block:proof-lem-2",
+      "output_label": "induction"
+    },
+    {
+      "task": "classify_proof_method",
+      "input_block": "block:proof-thm-2",
+      "output_label": "case_split"
+    },
+    {
+      "task": "extract_dependencies",
+      "input_block": "block:thm-2",
+      "output": ["block:thm-1", "block:eq-2", "block:eq-4", "block:eq-5"]
+    }
+  ],
+
+  "annotation_notes": {
+    "annotator": "auto+manual",
+    "confidence_overall": 0.92,
+    "issues": [
+      {
+        "block_id": "block:thm-1",
+        "note": "В оригинале формулировка содержит 'iff', но текстовое доказательство строит только одно направление (необходимость через противоречие); достаточность отмечена в финальной фразе доказательства."
+      },
+      {
+        "block_id": "block:lem-2",
+        "note": "Формула (9) содержит опечатку: верхний индекс суммы записан как ∑^s_{i≥1}, что нестандартно; интерпретируется как сумма по i от 1 до s."
+      },
+      {
+        "block_id": "block:notation-1",
+        "note": "В исходном PDF использована нестандартная типографика: '6' встречается вместо '≤' (артефакт OCR/конвертации)."
+      },
+      {
+        "block_id": "global",
+        "note": "В аннотации: 'мультипликавное' → корректно 'мультипликативное' (опечатка в исходнике)."
+      }
+    ]
+  }
+}
